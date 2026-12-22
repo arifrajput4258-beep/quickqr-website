@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create and download QR codes for links, text, WhatsApp and Wi-Fi for free with QuickQR.">
+  <meta name="keywords" content="free QR code generator, create QR code, download QR code, URL QR code">
+  <meta name="theme-color" content="#101827">
+  <title>QuickQR — Free QR Code Generator</title>
+  <style>
+    :root{--bg:#f4f7fb;--ink:#172033;--muted:#667085;--primary:#315efb;--card:#fff}
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:#101827;color:#fff;padding:18px 6%;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-size:23px;font-weight:800;letter-spacing:-.5px}.brand span{color:#7ea0ff}
+    nav a{color:#dce5ff;text-decoration:none;margin-left:20px;font-size:14px}
+    .hero{text-align:center;padding:54px 18px 28px}.hero h1{font-size:clamp(30px,5vw,46px);margin:0 0 12px}
+    .hero p{color:var(--muted);font-size:17px;margin:0 auto;max-width:620px;line-height:1.6}
+    main{max-width:980px;margin:0 auto;padding:10px 18px 60px}
+    .tool{background:var(--card);border-radius:20px;padding:28px;box-shadow:0 12px 40px #17203312;display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+    .tab{border:1px solid #dbe2ef;background:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;color:#344054;font-weight:600}
+    .tab.active{background:#eaf0ff;border-color:#9bb2ff;color:#2149d8}
+    label{display:block;font-weight:700;margin:14px 0 8px;font-size:14px}
+    input,textarea{width:100%;padding:14px;border:1px solid #d5ddea;border-radius:10px;font-size:15px;outline:none}
+    input:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #315efb18}
+    textarea{min-height:125px;resize:vertical}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    button,.download{border:0;border-radius:10px;padding:13px 18px;background:var(--primary);color:#fff;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block}
+    .secondary{background:#eef2ff;color:#2949bf}.preview{background:#f7f9fd;border:1px dashed #cbd5e1;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;min-height:310px;text-align:center}
+    #qrcode{background:#fff;padding:12px;border-radius:12px;min-height:20px;min-width:20px}
+    #qrcode img{display:block;max-width:100%;height:auto}.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-top:16px}
+    .content{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+    .feature{background:#fff;padding:20px;border-radius:14px}.feature h3{margin:0 0 8px;font-size:17px}.feature p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+    footer{text-align:center;padding:26px 15px;background:#101827;color:#c7d2e8;font-size:13px}footer a{color:#fff;margin:0 8px}
+    .hidden{display:none!important}
+    @media(max-width:720px){header{padding:16px 5%}nav a{margin-left:10px}.tool{grid-template-columns:1fr;padding:20px}.content{grid-template-columns:1fr}.preview{min-height:250px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">Quick<span>QR</span></div>
+  <nav><a href="#generator">Generator</a><a href="#how">How it works</a></nav>
+</header>
+<section class="hero">
+  <h1>Create QR Codes in Seconds</h1>
+  <p>Turn links, text, WhatsApp messages and Wi-Fi details into QR codes. Free, simple and ready to download.</p>
+</section>
+<main>
+  <section class="tool" id="generator">
+    <div>
+      <div class="tabs">
+        <button class="tab active" data-kind="url">Website / URL</button>
+        <button class="tab" data-kind="text">Text</button>
+        <button class="tab" data-kind="whatsapp">WhatsApp</button>
+        <button class="tab" data-kind="wifi">Wi-Fi</button>
+      </div>
+      <div id="urlFields">
+        <label for="urlInput">Website URL</label>
+        <input id="urlInput" type="url" placeholder="https://example.com">
+      </div>
+      <div id="textFields" class="hidden">
+        <label for="textInput">Your text</label>
+        <textarea id="textInput" placeholder="Type or paste your text here"></textarea>
+      </div>
+      <div id="whatsappFields" class="hidden">
+        <label for="phoneInput">WhatsApp number (with country code)</label>
+        <input id="phoneInput" type="tel" placeholder="923001234567">
+        <label for="messageInput">Message (optional)</label>
+        <input id="messageInput" type="text" placeholder="Hello!">
+      </div>
+      <div id="wifiFields" class="hidden">
+        <label for="ssidInput">Wi-Fi network name (SSID)</label>
+        <input id="ssidInput" type="text" placeholder="My Wi-Fi">
+        <label for="passwordInput">Wi-Fi password</label>
+        <input id="passwordInput" type="text" placeholder="Password">
+        <label for="securityInput">Security</label>
+        <select id="securityInput" style="width:100%;padding:13px;border:1px solid #d5ddea;border-radius:10px">
+          <option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">No password</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="generateBtn">Generate QR Code</button>
+        <a id="downloadBtn" class="download secondary" href="#" download="quickqr.png" style="display:none">Download PNG</a>
+      </div>
+      <p class="hint">Tip: Scan your QR code with your phone camera to test it before sharing.</p>
+    </div>
+    <div class="preview">
+      <div id="qrcode"></div>
+      <p id="status" class="hint">Your QR code will appear here.</p>
+    </div>
+  </section>
+  <section class="content" id="how">
+    <article class="feature"><h3>Fast and simple</h3><p>Create a QR code in a few clicks without signing up.</p></article>
+    <article class="feature"><h3>Useful formats</h3><p>Make QR codes for websites, plain text, WhatsApp and Wi-Fi.</p></article>
+    <article class="feature"><h3>Download easily</h3><p>Save your QR code as a PNG image and share it anywhere.</p></article>
+  </section>
+</main>
+<footer>
+  <div>© 2026 QuickQR. Free QR code generator.</div>
+  <p><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+let kind = "url";
+const qrBox = document.getElementById("qrcode");
+let qr;
+document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+  kind = btn.dataset.kind;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+  ["url","text","whatsapp","wifi"].forEach(k => document.getElementById(k+"Fields").classList.toggle("hidden", k !== kind));
+}));
+function payload(){
+  if(kind==="url"){
+    let v=document.getElementById("urlInput").value.trim();
+    if(!v) throw Error("Please enter a website URL.");
+    if(!/^https?:\/\//i.test(v)) v="https://"+v;
+    return v;
+  }
+  if(kind==="text"){
+    let v=document.getElementById("textInput").value.trim();
+    if(!v) throw Error("Please enter some text.");
+    return v;
+  }
+  if(kind==="whatsapp"){
+    let p=document.getElementById("phoneInput").value.replace(/\D/g,"");
+    if(!p) throw Error("Please enter a WhatsApp number with country code.");
+    let m=document.getElementById("messageInput").value.trim();
+    return "https://wa.me/"+p+(m?"?text="+encodeURIComponent(m):"");
+  }
+  let s=document.getElementById("ssidInput").value.trim();
+  let p=document.getElementById("passwordInput").value;
+  let t=document.getElementById("securityInput").value;
+  if(!s) throw Error("Please enter your Wi-Fi network name.");
+  return "WIFI:T:"+t+";S:"+s.replace(/[\\;,:"]/g,"\\$&")+";P:"+p.replace(/[\\;,:"]/g,"\\$&")+";;";
+}
+document.getElementById("generateBtn").addEventListener("click",()=>{
+  try{
+    const data=payload(); qrBox.innerHTML="";
+    qr=new QRCode(qrBox,{text:data,width:220,height:220,colorDark:"#101827",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+    document.getElementById("status").textContent="QR code ready. Scan it to test.";
+    setTimeout(()=>{
+      const img=qrBox.querySelector("img") || qrBox.querySelector("canvas");
+      let url=img?.tagName==="CANVAS"?img.toDataURL("image/png"):img?.src;
+      if(url){let a=document.getElementById("downloadBtn");a.href=url;a.style.display="inline-block";}
+    },150);
+  }catch(e){document.getElementById("status").textContent=e.message;}
+});
+</script>
+</body>
+</html>
