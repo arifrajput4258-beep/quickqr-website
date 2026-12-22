@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arifrajput4258-beep.github.io/quickqr-website/sitemap.xml
