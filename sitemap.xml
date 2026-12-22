@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://arifrajput4258-beep.github.io/quickqr-website/</loc></url>
-<url><loc>https://arifrajput4258-beep.github.io/quickqr-website/about.html</loc></url>
-<url><loc>https://arifrajput4258-beep.github.io/quickqr-website/privacy.html</loc></url>
-<url><loc>https://arifrajput4258-beep.github.io/quickqr-website/terms.html</loc></url>
-<url><loc>https://arifrajput4258-beep.github.io/quickqr-website/contact.html</loc></url>
+  <url><loc>https://arifrajput4258-beep.github.io/quickqr-website/</loc></url>
+  <url><loc>https://arifrajput4258-beep.github.io/quickqr-website/about.html</loc></url>
+  <url><loc>https://arifrajput4258-beep.github.io/quickqr-website/privacy.html</loc></url>
+  <url><loc>https://arifrajput4258-beep.github.io/quickqr-website/contact.html</loc></url>
+  <url><loc>https://arifrajput4258-beep.github.io/quickqr-website/terms.html</loc></url>
+  <url><loc>https://arifrajput4258-beep.github.io/quickqr-website/whatsapp-qr-code.html</loc></url>
+  <url><loc>https://arifrajput4258-beep.github.io/quickqr-website/wifi-qr-code.html</loc></url>
+  <url><loc>https://arifrajput4258-beep.github.io/quickqr-website/website-qr-code.html</loc></url>
 </urlset>
